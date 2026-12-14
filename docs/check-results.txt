@@ -1,0 +1,30 @@
+Checking your app
+
+  PASS  This is an Expo project, with react-native-safe-area-context installed
+  PASS  App.js and the three components are the kit's, in src/components
+  PASS  TIPS, RUPEE and stepPeople are there (done for you)
+  PASS  readAmount reads rupees, with or without paise, commas and spaces (TODO 1)
+  PASS  readAmount asks for an amount when the box is empty (TODO 1)
+  PASS  readAmount turns down a negative amount, with a clear message (TODO 1)
+  PASS  readAmount turns down letters and more than two decimals (TODO 1)
+  PASS  readAmount turns down zero, and more than one lakh rupees (TODO 1)
+  PASS  readPeople reads a whole number of people (TODO 2)
+  PASS  readPeople turns down empty, negative, 0, 2.5 and 51, each with its message (TODO 2)
+  PASS  splitBill adds the tip, rounded to the nearest paisa (TODO 3)
+  PASS  splitBill shares the total exactly, and says who pays one paisa more (TODO 3)
+  PASS  splitBill with roundUp gives whole rupees each, and what is left over (TODO 3)
+  PASS  splitBill never loses or makes up a paisa, for 2,000 bills (TODO 3)
+  PASS  formatRupees shows paise as rupees, with Indian commas and two decimals (TODO 4)
+  PASS  App keeps the bill, the tip, the people and the round-up choice in state (TODO 5)
+  PASS  The boxes are controlled: their value is the state, and typing sets it (TODO 5)
+  PASS  The bill box opens the decimal keypad, the people box the number keypad (TODO 5)
+  PASS  The - and + buttons, the tip and the switch change the state (TODO 5)
+  PASS  TipPicker draws one Pressable for each tip in TIPS, with key={tip} (TODO 6)
+  PASS  Each tip button is a "radio" for screen readers, checked when it is the tip (TODO 6)
+  PASS  The result is worked out while the screen is drawn, with no useEffect (TODO 7)
+  PASS  A problem stops the split, and the card shows it in words (TODO 7)
+  PASS  Taps reach the buttons while the keyboard is open (TODO 8)
+  PASS  On a large phone or a tablet the form is at most 480 wide, in the middle (TODO 8)
+  PASS  On a narrow phone the big number is smaller: useWindowDimensions (TODO 8)
+
+26 of 26 checks passed.
