@@ -1,80 +1,130 @@
 # Fair Share — Bill Splitter
 
-**Workora App Development · Task 2** | **Author: Jeevan V**
+**An accessible, precise and offline-first mobile bill splitter.**
 
-Fair Share is an offline, single-screen React Native application that calculates restaurant bill shares as friends enter the bill, select a tip, and adjust the number of people. It handles Indian rupee amounts precisely and displays clear validation messages instead of invalid results.
+![React Native](https://img.shields.io/badge/React_Native-0.88.2-20232A?logo=react)
+![Expo](https://img.shields.io/badge/Expo-SDK_58-000020?logo=expo)
+![Workora checks](https://img.shields.io/badge/Workora_checks-26%2F26_passed-brightgreen)
+![Version](https://img.shields.io/badge/version-1.0.0-blue)
 
-**Screen recording:** [Watch the Android app demo](demo/FairShare-Demo.mp4)
+**Author:** Jeevan V · **Milestone:** Workora App Development — Task 2
 
-## Features
+[Watch the Android demo](demo/FairShare-Demo.mp4) · [Test results](docs/check-results.txt) · [Run locally](#getting-started)
 
-- Live bill splitting with 0%, 5%, 10% and 15% tip choices.
-- Bill amounts from ₹0.01 to ₹1,00,000 and groups of 1–50 people.
-- Decimal keypad for money and numeric keypad for group size, with +/- controls.
-- Exact paisa allocation and optional rounding up to whole rupees, with the excess explicitly displayed.
-- Input validation for missing, negative, nonnumeric, fractional people and out-of-range values.
-- Indian digit grouping, accessible tip controls, live result announcements and responsive scrollable layout.
-- Custom app icon and identity; no account, API key or server required.
+## Overview
 
-## Technology
+Fair Share helps friends calculate individual restaurant bill payments without manual arithmetic. Enter a bill amount, select a tip and adjust the group size to see the updated result immediately. Exact integer-paisa calculations prevent money from being lost through rounding.
 
-React Native, Expo SDK 58 (matching the previous Workora app environment), JavaScript, React state hooks and Safe Area Context.
+## Key features
+
+| Capability | Implementation |
+| --- | --- |
+| Live calculation | Updates directly from controlled input state |
+| Flexible tipping | 0%, 5%, 10% and 15% |
+| Group size | 1–50 people, with numeric input and step controls |
+| Currency | Indian rupee formatting; ₹0.01–₹1,00,000 |
+| Fair allocation | Exact paisa distribution or optional whole-rupee round-up |
+| Validation | Clear feedback for empty, negative, nonnumeric or out-of-range inputs |
+| Accessibility | Radio semantics, accessible fields and live result announcements |
+| Responsive design | Scrollable layout, adaptive result typography and 480-point form width limit |
+| Privacy | Local calculations; no account, API keys or backend |
+
+## Demonstration
+
+The repository includes the [actual Android screen recording](demo/FairShare-Demo.mp4) captured using scrcpy. Download the MP4 from GitHub if inline playback is unavailable.
 
 ## Getting started
 
-Use a Node.js LTS version compatible with the selected Expo SDK, npm and a matching Expo Go version (or a development build).
+**Prerequisites:** Git, npm, a compatible Node.js LTS release, and an Expo Go version compatible with SDK 58 or a development build. Android Studio is optional for emulator testing.
 
 ```bash
-npm install
+git clone https://github.com/jeevankag2006-tech/fair-share-jeevan-20261215-020054.git
+cd fair-share-jeevan-20261215-020054
+npm ci
 npm test
-npx expo start
+npm start
 ```
 
-Scan the QR code in Expo Go on Android or use an Android Studio emulator (`a` in the Expo terminal). Keep the phone and computer on the same network. Native launcher branding is configured in `app.json`; Expo Go itself retains its own icon.
+Scan the Expo QR code from your phone on the same network, or start an Android emulator and press `a` in the Expo terminal. On macOS, an iOS simulator can be launched with `i` when configured. Expo Go uses its own launcher icon; native builds use the identity configured in `app.json`.
 
 ## Example calculations
 
-| Bill | Tip | People | Result |
+| Bill | Tip | People | Expected result |
 | --- | --- | --- | --- |
 | ₹1,200 | 10% | 4 | ₹330.00 each |
-| ₹1,000 | 0% | 3 | Two pay ₹333.33, one pays ₹333.34 |
-| ₹1,000 | 0% | 3 (round up) | ₹334.00 each; ₹2.00 extra |
-| ₹0 | 10% | 2 | Clear validation message |
+| ₹1,200 | 15% | 4 | ₹345.00 each |
+| ₹1,000 | 0% | 3 | Two pay ₹333.33; one pays ₹333.34 |
+| ₹1,000 | 0% | 3 (round up) | ₹334.00 each; ₹2.00 surplus |
+| ₹0 | 10% | 2 | Validation message |
 
-## Calculation design
+## Architecture
 
-Amounts are parsed into integer paise to avoid floating-point currency errors. The tip is rounded to the nearest paisa; the total is divided using integer arithmetic. In exact mode the remainder determines how many people pay one additional paisa. In round-up mode each share is rounded to the next whole rupee and any surplus is shown separately. The result is derived from the current input state on every render rather than stored independently.
+```mermaid
+flowchart TD
+    A[Bill, tip, people and rounding inputs] --> B[React state]
+    B --> C[Input validation]
+    C -->|Valid| D[Integer-paisa calculation]
+    C -->|Invalid| E[Validation message]
+    D --> F[Formatted result card]
+```
+
+Money is converted to integer paise before arithmetic. The tip is rounded to the nearest paisa. Exact mode distributes any remainder one paisa at a time; round-up mode displays the surplus explicitly. Results are derived during rendering, avoiding duplicate state.
 
 ## Project structure
 
 ```text
-App.js                     Screen, input state and derived result
-app.json                   Expo app identity
-src/logic/money.js         Validation, splitting and formatting
-src/components/Field.js    Accessible input field
-src/components/TipPicker.js Tip options
-src/components/ResultCard.js Result and validation messages
-assets/icon.png            Custom app icon
-check.mjs                  Original Workora checker (unchanged)
-docs/check-results.txt     Actual automated test output
-scripts/                   Publishing and Android recording helpers
-.github/workflows/         Automated checker on GitHub
+.
+├── App.js                     Screen and state
+├── index.js                   Expo entry point
+├── app.json                   Application identity
+├── package.json               Dependencies and commands
+├── package-lock.json          Reproducible dependency versions
+├── src/
+│   ├── logic/money.js         Validation and calculations
+│   └── components/            Field, TipPicker and ResultCard
+├── assets/                    App icon and assets
+├── check.mjs                  Original Workora checker
+├── docs/check-results.txt     Automated test evidence
+├── demo/FairShare-Demo.mp4     Android screen recording
+├── scripts/                   Recording and publishing helpers
+└── .github/workflows/         Automated checker
 ```
 
-## Verification
+## Quality assurance
 
-**26/26 original Workora checks passed** under Node.js 22.16.0, including 2,000 generated bill calculations. [View the original test output](docs/check-results.txt). The checks verify the calculation logic and required source patterns. Dependency installation, native runtime testing and visual verification on small and large physical screens have not yet been performed for this project.
+**26/26 original Workora checks passed**, including 2,000 generated bill calculations. The original checker remains unchanged. See the [test output](docs/check-results.txt).
 
-Manual verification plan: enter 1200 with a 10% tip and four people; verify ₹330.00; select another tip; change the number of people; test zero, empty and invalid values; enable rounding; check a narrow phone and a larger screen; record actual interactions.
+| Verification | Status |
+| --- | --- |
+| Eight implementation TODOs | Completed |
+| Automated source and logic checks | 26/26 passed |
+| Currency allocation stress test | 2,000 bills passed |
+| Dependency lockfile | Included |
+| Android demo recording | Uploaded |
+| Visual review of recording and physical-device coverage | Not independently verified |
 
-## Recording and publishing
+Run `npm test` to reproduce the checker results. For manual verification, change the bill, tip and group size; test invalid inputs; toggle round-up and check the result on narrow and wide screens.
 
-The helper scripts support an Android phone connected by ADB (or emulator), macOS and the GitHub CLI. With the running app visible and unlocked, execute `bash scripts/record-demo.sh`. It records via scrcpy; confirm the resulting video shows valid interactions. `bash scripts/publish.sh` adds the video link when the MP4 exists and creates or updates a public repository. Workora may require a Google Drive or unlisted YouTube link separately even if the video is included in GitHub.
+## Recording and publication
 
-## Learning focus
+With the app open on an unlocked Android device or emulator and ADB and scrcpy available, run:
 
-Controlled inputs, derived state, validation, exact currency arithmetic, accessible controls and responsive layouts.
+```bash
+bash scripts/record-demo.sh
+bash scripts/publish.sh
+```
 
-## Credits
+The publishing helper includes the demo link in the README. The repository and demo are public. A separate recording URL on Google Drive or YouTube may still be required by the Workora submission form.
 
-Based on Workora's App Development Task 2 starter kit. The supplied components and original checker are retained; all eight implementation TODOs are completed. Custom app icon and project documentation are included.
+## Learning outcomes
+
+- Controlled React Native inputs and state-driven rendering.
+- Input validation and useful error feedback.
+- Exact currency calculations and remainder handling.
+- Responsive mobile layouts and accessibility semantics.
+- Reproducible testing, documentation and Git-based delivery.
+
+## Acknowledgements
+
+Built by **Jeevan V** using the Workora App Development Task 2 starter kit. The original automated checker is preserved. The implementation, app identity, documentation and demo complete the milestone deliverables.
+
