@@ -4,7 +4,7 @@
 
 Fair Share is an offline, single-screen React Native application that calculates restaurant bill shares as friends enter the bill, select a tip, and adjust the number of people. It handles Indian rupee amounts precisely and displays clear validation messages instead of invalid results.
 
-**Screen recording:** Pending a real Android device or emulator recording. Run `bash scripts/record-demo.sh` while the app is open, then `bash scripts/publish.sh` to upload it.
+**Screen recording:** [Watch the Android app demo](demo/FairShare-Demo.mp4)
 
 ## Features
 
